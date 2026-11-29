@@ -1,34 +1,13 @@
-<div align="center">
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/field-radio.png">
+  <img src="assets/field-radio.gif" alt="Lucien's cobalt-blue Field Radio, tuned to AI engineering and open source. 100+ merged PRs." width="100%">
+</picture>
 
-<h1>👋😊 I'm Lucien </h1>
+Hi, I’m **Lucien**. I’m an AI engineer, independent developer, and the person who plans the train route before a trip.
 
-<p><strong>AI Builder</strong> · LLM Applications · Agent Workflow · RAG</p>
+My three AI roles have taken me from YOLO-based object detection at Peking University Shenzhen Graduate School to applications built with language models. Outside work, I follow bugs into unfamiliar codebases and work with maintainers to land fixes. I’ve contributed to **100+ merged PRs**.
 
-<p>Turning AI capabilities into useful, demonstrable products.</p>
-
-</div>
-
----
-
-<h2 align="center">🧭 About Me</h2>
-
-<p align="center">
-  I am an Artificial Intelligence undergraduate and AI Builder focused on turning<br>
-  LLM capabilities into useful, demonstrable products.
-</p>
-
-<p align="center">
-  I connect AI engineering, product thinking, visual expression, and content creation<br>
-  into a complete build-and-share loop.
-</p>
-
-<p align="center">
-  LLM applications &nbsp;·&nbsp; Agent workflow &nbsp;·&nbsp; RAG &nbsp;·&nbsp; Context engineering &nbsp;·&nbsp; AI-native products
-</p>
-
-<p align="center">
-  Contact &nbsp;·&nbsp; <a href="mailto:1428823446@qq.com">1428823446@qq.com</a>
-</p>
+I’m curious how long-running agents pick up where they left off. [Say hello](mailto:1428823446@qq.com) if you have thoughts on agent memory, or a train route worth taking.
 
 <h2 align="center">⌁ Open Source Contributions</h2>
 
