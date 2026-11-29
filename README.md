@@ -3,11 +3,21 @@
   <img src="assets/field-radio.gif" alt="Lucien's cobalt-blue Field Radio, tuned to AI engineering and open source. 100+ merged PRs." width="100%">
 </picture>
 
-Hi, I’m **Lucien**. I’m an AI engineer, independent developer, and the person who plans the train route before a trip.
+🎙️ You’re tuned in to **Lucien**, AI engineer and independent developer. Here’s what’s in rotation.
 
-My three AI roles have taken me from YOLO-based object detection at Peking University Shenzhen Graduate School to applications built with language models. Outside work, I follow bugs into unfamiliar codebases and work with maintainers to land fixes. I’ve contributed to **100+ merged PRs**.
+<samp>01</samp> **On record** · Three AI roles, including YOLO-based object detection at Peking University Shenzhen Graduate School.
 
-I’m curious how long-running agents pick up where they left off. [Say hello](mailto:1428823446@qq.com) if you have thoughts on agent memory, or a train route worth taking.
+---
+
+<samp>02</samp> **Live sessions** · Prototyping ideas, tracing bugs, and working with open-source maintainers. I’ve contributed to 100+ merged PRs.
+
+---
+
+<samp>03</samp> **On repeat** · Agent memory and evaluation. How do you catch an agent making the same mistake twice?
+
+---
+
+📻 [**Send a request**](mailto:1428823446@qq.com) if there’s an idea you want to talk through.
 
 <h2 align="center">⌁ Open Source Contributions</h2>
 
