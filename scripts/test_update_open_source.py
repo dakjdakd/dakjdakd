@@ -390,6 +390,31 @@ badges = panel.recognition_badges(readme, "https://github.com/team/project/blob/
 assert {b["kind"] for b in badges} == {"ts", "hg", "ph", "award"}
 assert next(b["image"] for b in badges if b["kind"] == "hg").endswith("rid=abc&theme=light")
 
+published_project = {"repo": "team/library", "name": "Library", "stars": 28000,
+                     "description": "A public library", "url": "https://github.com/team/library", "badges": badges}
+repo_path = "repos/team/library"
+with patch.object(panel, "api", side_effect=HTTPError(repo_path, 404, "Not Found", {}, None)) as fetch, \
+        patch("builtins.print"):
+    assert panel.project_info("team/library", {}, deepcopy(published_project)) == published_project
+    fetch.assert_called_once_with(repo_path)
+
+for code, previous_project in ((404, {}), (403, published_project)):
+    failure = HTTPError(repo_path, code, "Not accessible", {}, None)
+    with patch.object(panel, "api", side_effect=failure):
+        try:
+            panel.project_info("team/library", {}, previous_project)
+            raise AssertionError("Unverified projects and permission errors must still fail")
+        except HTTPError as error:
+            assert error is failure
+
+with patch.object(panel, "api", return_value={"private": True}) as fetch:
+    try:
+        panel.project_info("team/library", {}, published_project)
+        raise AssertionError("A private repository must not be published")
+    except RuntimeError as error:
+        assert "private" in str(error)
+    fetch.assert_called_once_with(repo_path)
+
 data = {"prs": prs, "projects": [{"repo": "team/library", "stars": 26901, "badges": badges}]}
 signature = panel.content_signature(data)
 other = deepcopy(data)

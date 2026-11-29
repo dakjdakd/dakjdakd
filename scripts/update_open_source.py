@@ -365,7 +365,13 @@ def recognition_badges(readme, source):
 
 
 def project_info(repo, config, old):
-    info = api(f"repos/{repo}")
+    try:
+        info = api(f"repos/{repo}")
+    except HTTPError as error:
+        if error.code != 404 or not old:
+            raise
+        print(f"::warning::GitHub returned 404 for {repo}. Keeping its last published project details.", flush=True)
+        return old
     if info["private"]:
         raise RuntimeError(f"Refusing to publish private repository {repo}")
     try:
