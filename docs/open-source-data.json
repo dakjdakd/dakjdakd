@@ -1,6 +1,49 @@
 {
   "prs": [
     {
+      "repo": "morluto/rea",
+      "number": 2018,
+      "html_url": "https://github.com/morluto/rea/pull/2018",
+      "title": "feat(javascript): resolve package exports and imports wildcard patterns",
+      "merged_at": "2026-12-10T04:41:08Z",
+      "commit_shas": [
+        "0293fdf7b35cf7c6974182361bc00cb712bcde70",
+        "09024d06f6f19188bd8c35036c72488e71eb136a",
+        "0a353200848209ae0e686459eef3a3ae42d9b5bd",
+        "144b6c5c350a94ff9038f948dfb2a2b5efce4a8f",
+        "1541e60271dfb1f752a659300f0021889fe1264c",
+        "1a300c2dffce1d47686e0fb0b3ef6dc31f94e8de",
+        "1cd15328b5ea07c3456d17e3b4bae5e42988d141",
+        "1fa34f56d074b0edf6ae5e20dc5ab9572c42fd86",
+        "25e9d1570b5248e1d084f7ee6c286fda5566d8c3",
+        "357f44fcdcecd8feef3be7082044d69b2b7854b1",
+        "3669b337b4d1dca767cc80abdbf817fd836f24d4",
+        "448e383b1634bbb94619a33364a6342694bb0e88",
+        "4e1c03c08630eb8973f6c844703054b35c795486",
+        "61234ccb2db82f42d3fd010f5a85a654d47fb914",
+        "702b19015413d06bea10247f109333a537d3f27a",
+        "770ff6979f71df5ec93276ff2fe5543e1d6d5b3a",
+        "80c2d1cbbec5fd031748d56a337c41e082418a95",
+        "8ea9dc78dd0b7a698c0fe7c68b4b097e452d1a91",
+        "8f341154628f8c4a4d100d080d5fb8f119bfb019",
+        "94735a2d9290759b6bf16027890e1c4c62663a42",
+        "98b4dd029f381543a2a6f86005225726d7ab2c21",
+        "a2c15cb8f714a9f856048d92bb16f4983620b592",
+        "b0b2da04177b98bf9e41005cbd5d354bbae9a601",
+        "cc40abb6d3230ee49c352f5dfc0c227c8bc4a268",
+        "d08a7d839116d631e63bbef8f7fed701bf54735d",
+        "d44d46b76ac24b9d3913cc470520a5aeee193d8e",
+        "d546afd78d171921e336bb67fbc6555a6cf4214c",
+        "d65fb28c887c1b7626f0283300b4334e0bc301b3",
+        "d82a1a62fa0152b01054c48f5a05939a4c9feaac",
+        "e20f503dd5a11e076668c127cf4ab128c3e50506",
+        "e79f4adc45c92533e24dbd1bde0fb21456eb13e3",
+        "ecceb24c49dfccc2657850b8a170b10de74002ad",
+        "f95e35defad30a80dd3b48ef4d8829da1d3e2ed8",
+        "fe0f0055bef392e392142adc1733d80c4e417281"
+      ]
+    },
+    {
       "repo": "strands-agents/harness-sdk",
       "number": 6260,
       "html_url": "https://github.com/strands-agents/harness-sdk/pull/6260",
@@ -2076,25 +2119,25 @@
   ],
   "projects": [
     {
-      "repo": "strands-agents/harness-sdk",
-      "name": "Harness SDK",
-      "stars": 9433,
-      "description": "Build an agent harness and control it end-to-end. Open-source SDK for production AI agents in Python & TypeScript - any model, any cloud.",
-      "url": "https://github.com/strands-agents/harness-sdk",
-      "badges": []
-    },
-    {
       "repo": "morluto/rea",
       "name": "Rea",
-      "stars": 494551,
+      "stars": 495068,
       "description": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.   Discord:                  https://discord.gg/reatools",
       "url": "https://github.com/morluto/rea",
       "badges": []
     },
     {
+      "repo": "strands-agents/harness-sdk",
+      "name": "Harness SDK",
+      "stars": 9438,
+      "description": "Build an agent harness and control it end-to-end. Open-source SDK for production AI agents in Python & TypeScript - any model, any cloud.",
+      "url": "https://github.com/strands-agents/harness-sdk",
+      "badges": []
+    },
+    {
       "repo": "TanStack/ai",
       "name": "TanStack AI",
-      "stars": 3420,
+      "stars": 3423,
       "description": "🤖 Type-safe, provider-agnostic TypeScript AI SDK for streaming chat, tool calling, agents, and multimodal apps across OpenAI, Anthropic, Gemini, React, Vue, Svelte, and Solid.",
       "url": "https://github.com/TanStack/ai",
       "badges": [
@@ -2111,7 +2154,7 @@
     {
       "repo": "bojieli/ai-agent-book",
       "name": "ai-agent-book",
-      "stars": 61168,
+      "stars": 61218,
       "description": "《深入理解 AI Agent：设计原理与工程实践》（李博杰 著）开源主仓库：全书正文、编译版 PDF 与按章配套代码",
       "url": "https://github.com/bojieli/ai-agent-book",
       "badges": []
@@ -2119,7 +2162,7 @@
     {
       "repo": "onyx-dot-app/onyx",
       "name": "onyx",
-      "stars": 33734,
+      "stars": 33741,
       "description": "Open Source AI Platform - AI Chat with advanced features that works with every LLM",
       "url": "https://github.com/onyx-dot-app/onyx",
       "badges": [
@@ -2136,7 +2179,7 @@
     {
       "repo": "HKUDS/LightRAG",
       "name": "LightRAG",
-      "stars": 41089,
+      "stars": 41094,
       "description": "[EMNLP2025] LightRAG: Simple and Fast Retrieval-Augmented Generation",
       "url": "https://github.com/HKUDS/LightRAG",
       "badges": [
@@ -2161,7 +2204,7 @@
     {
       "repo": "QwenLM/qwen-code",
       "name": "qwen-code",
-      "stars": 31244,
+      "stars": 31257,
       "description": "An open-source AI coding agent that lives in your terminal.",
       "url": "https://github.com/QwenLM/qwen-code",
       "badges": [
@@ -2178,7 +2221,7 @@
     {
       "repo": "aaif-goose/goose",
       "name": "Goose",
-      "stars": 57486,
+      "stars": 57494,
       "description": "an open source, extensible AI agent that goes beyond code suggestions - install, execute, edit, and test with any LLM",
       "url": "https://github.com/aaif-goose/goose",
       "badges": [
@@ -2195,7 +2238,7 @@
     {
       "repo": "langfuse/langfuse",
       "name": "langfuse",
-      "stars": 38415,
+      "stars": 38445,
       "description": "🪢 Open source AI engineering platform: AI Gateway, agent observability, evals, and prompt/skill management, built on OpenTelemetry. One open platform for every AI call and every agent. Self-host or use Langfuse Cloud.",
       "url": "https://github.com/langfuse/langfuse",
       "badges": []
@@ -2203,7 +2246,7 @@
     {
       "repo": "bytedance/deer-flow",
       "name": "deer-flow",
-      "stars": 86310,
+      "stars": 86333,
       "description": "An open-source long-horizon SuperAgent harness that researches, codes, and creates. With the help of sandboxes, memories, tools, skill, subagents and message gateway, it handles different levels of tasks that could take minutes to hours.",
       "url": "https://github.com/bytedance/deer-flow",
       "badges": [
@@ -2220,7 +2263,7 @@
     {
       "repo": "infiniflow/ragflow",
       "name": "ragflow",
-      "stars": 95369,
+      "stars": 95390,
       "description": "RAGFlow is an agent-native database: a Retrieval-Augmented Generation (RAG) engine that grew into context infrastructure.",
       "url": "https://github.com/infiniflow/ragflow",
       "badges": [
@@ -2237,7 +2280,7 @@
     {
       "repo": "web-infra-dev/midscene",
       "name": "midscene",
-      "stars": 15912,
+      "stars": 15920,
       "description": "Use the UI like a user. E2E testing in natural language.",
       "url": "https://github.com/web-infra-dev/midscene",
       "badges": []
@@ -2245,7 +2288,7 @@
     {
       "repo": "Tencent/WeKnora",
       "name": "WeKnora",
-      "stars": 39199,
+      "stars": 39246,
       "description": "Open-source LLM knowledge platform: turn raw documents into a queryable RAG, an autonomous reasoning agent, and a self-maintaining Wiki.",
       "url": "https://github.com/Tencent/WeKnora",
       "badges": [
@@ -2262,7 +2305,7 @@
     {
       "repo": "n8n-io/n8n",
       "name": "n8n",
-      "stars": 213574,
+      "stars": 213622,
       "description": "Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.",
       "url": "https://github.com/n8n-io/n8n",
       "badges": []
@@ -2270,7 +2313,7 @@
     {
       "repo": "volcengine/OpenViking",
       "name": "OpenViking",
-      "stars": 43434,
+      "stars": 43460,
       "description": "Self-evolving Context Database for AI Agents. Unify Agent Memory, Knowledge RAG and Skills.",
       "url": "https://github.com/volcengine/OpenViking",
       "badges": [
@@ -2287,7 +2330,7 @@
     {
       "repo": "cline/cline",
       "name": "cline",
-      "stars": 72150,
+      "stars": 72160,
       "description": "Autonomous coding agent as an SDK, IDE extension, or CLI assistant.",
       "url": "https://github.com/cline/cline",
       "badges": []
@@ -2295,7 +2338,7 @@
     {
       "repo": "dream-num/univer",
       "name": "Univer",
-      "stars": 32599,
+      "stars": 32613,
       "description": "Build your own AI office with Univer Office SDK. Bring editing, calculation, collaboration, and file processing into your product for people and AI agents. Built on an extensible open-source core.",
       "url": "https://github.com/dream-num/univer",
       "badges": [
@@ -2312,7 +2355,7 @@
     {
       "repo": "milvus-io/milvus",
       "name": "milvus",
-      "stars": 46841,
+      "stars": 46847,
       "description": "Milvus is a high-performance, cloud-native vector database built for scalable vector ANN search",
       "url": "https://github.com/milvus-io/milvus",
       "badges": [
@@ -2329,7 +2372,7 @@
     {
       "repo": "Mintplex-Labs/anything-llm",
       "name": "AnythingLLM",
-      "stars": 69038,
+      "stars": 69057,
       "description": "Stop renting your intelligence. Own it with AnythingLLM. Everything you need for a powerful local-first agent experience ",
       "url": "https://github.com/Mintplex-Labs/anything-llm",
       "badges": []
@@ -2337,7 +2380,7 @@
     {
       "repo": "CherryHQ/cherry-studio",
       "name": "Cherry Studio",
-      "stars": 54281,
+      "stars": 54303,
       "description": "Your AI workspace for models, agents, and productivity.",
       "url": "https://github.com/CherryHQ/cherry-studio",
       "badges": [
@@ -2370,7 +2413,7 @@
     {
       "repo": "langgenius/dify",
       "name": "Dify",
-      "stars": 162735,
+      "stars": 162764,
       "description": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack.",
       "url": "https://github.com/langgenius/dify",
       "badges": []
@@ -2378,7 +2421,7 @@
     {
       "repo": "aoci-spec/aoci-code",
       "name": "aoci-code",
-      "stars": 3273,
+      "stars": 3280,
       "description": "A persistent, Git-versioned map of your whole codebase and database schema that coding agents read before they touch anything. Local-first MCP server + CLI in Go: a governed repository index of code knowledge that gives Claude Code, Codex, Cursor, and opencode long-term context, memory, and code intelligence.",
       "url": "https://github.com/aoci-spec/aoci-code",
       "badges": []
@@ -2386,7 +2429,7 @@
     {
       "repo": "microsoft/agent-framework",
       "name": "Microsoft Agent Framework",
-      "stars": 256,
+      "stars": 271,
       "description": "A framework for building, orchestrating and deploying AI agents and multi-agent workflows with support for Python and .NET.",
       "url": "https://github.com/microsoft/agent-framework",
       "badges": []
@@ -2394,7 +2437,7 @@
     {
       "repo": "langchain-ai/deepagents",
       "name": "Deep Agents",
-      "stars": 31897,
+      "stars": 31917,
       "description": "The batteries-included agent harness.",
       "url": "https://github.com/langchain-ai/deepagents",
       "badges": []
@@ -2410,7 +2453,7 @@
     {
       "repo": "open-jarvis/OpenJarvis",
       "name": "OpenJarvis",
-      "stars": 21053,
+      "stars": 21129,
       "description": "Personal AI, On Personal Devices",
       "url": "https://github.com/open-jarvis/OpenJarvis",
       "badges": []
@@ -2442,7 +2485,7 @@
     {
       "repo": "vectorize-io/hindsight",
       "name": "Hindsight",
-      "stars": 68213,
+      "stars": 68815,
       "description": "Hindsight: Agent Memory That Learns",
       "url": "https://github.com/hindsightai/hindsight",
       "badges": []
@@ -2450,7 +2493,7 @@
     {
       "repo": "hindsightai/hindsight",
       "name": "hindsight",
-      "stars": 68213,
+      "stars": 68815,
       "description": "Hindsight: Agent Memory That Learns",
       "url": "https://github.com/hindsightai/hindsight",
       "badges": []
@@ -2458,7 +2501,7 @@
     {
       "repo": "NandhaKishorM/laya",
       "name": "Laya",
-      "stars": 36272,
+      "stars": 36280,
       "description": "Non-autoregressive System 1 decision engine. Typed choice, score and yes/no decisions over any text in a single forward pass, in 100+ languages, with a router that picks the right checkpoint per request.",
       "url": "https://github.com/NandhaKishorM/laya",
       "badges": []
@@ -2466,7 +2509,7 @@
     {
       "repo": "deepset-ai/haystack",
       "name": "Haystack",
-      "stars": 27193,
+      "stars": 27195,
       "description": "Open-source AI orchestration framework for building context-engineered, production-ready LLM applications. Design modular pipelines and agent workflows with explicit control over retrieval, routing, memory, and generation. Built for scalable agents, RAG, multimodal applications, semantic search, and conversational systems.",
       "url": "https://github.com/deepset-ai/haystack",
       "badges": []
@@ -2474,12 +2517,12 @@
     {
       "repo": "vercel/ai",
       "name": "AI SDK",
-      "stars": 28468,
+      "stars": 28477,
       "description": "The AI Toolkit for TypeScript. From the creators of Next.js, the AI SDK is a free open-source library for building AI-powered applications and agents ",
       "url": "https://github.com/vercel/ai",
       "badges": []
     }
   ],
-  "updated_at": "2026-12-10T02:51:10+08:00",
-  "signature": "42f55824bf246e7c4e1b6b5fc314a2bec7e0704a2991496e118f84d5d8f2b18f"
+  "updated_at": "2026-12-10T15:58:33+08:00",
+  "signature": "32cac5f7b0fca4c3946740a19c568d42881ee60aa6af0bee9b67f9a13fd37932"
 }
