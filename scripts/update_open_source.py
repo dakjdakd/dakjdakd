@@ -32,7 +32,7 @@ _last_search_request = None
 
 
 class IncompleteSearchError(RuntimeError):
-    """GitHub returned a partial search response, even after retrying."""
+    """GitHub could not supply the complete set of matching results."""
 
 
 def api(path, **params):
@@ -73,8 +73,8 @@ def api(path, **params):
         time.sleep(20)
 
 
-def search(kind, query, start=None, end=None):
-    date_field = "committer-date" if kind == "commits" else "created"
+def search(kind, query, start=None, end=None, *, date_field=None):
+    date_field = date_field or ("committer-date" if kind == "commits" else "created")
     search_query = query
     if start or end:
         period = f"{start}..{end}" if start and end else f">={start}" if start else f"<={end}"
@@ -98,16 +98,21 @@ def search(kind, query, start=None, end=None):
                          sort=date_field, order="desc")
             if latest.get("incomplete_results") or not response["items"] or not latest["items"]:
                 raise IncompleteSearchError(f"GitHub {kind} search is incomplete; keeping the previous panel")
-            dates = [item["commit"]["committer"]["date"] if kind == "commits" else item["created_at"]
+            dates = [item["commit"][date_field.split("-")[0]]["date"] if kind == "commits" else item["created_at"]
                      for item in (response["items"][0], latest["items"][0])]
             first, last = [datetime.fromisoformat(value.replace("Z", "+00:00")).astimezone(timezone.utc)
                            for value in dates]
             if last - first < timedelta(seconds=1):
-                raise RuntimeError(f"GitHub {kind} search exceeds 1,000 results in one second; keeping the previous panel")
+                # Imported repositories can share a committer timestamp across
+                # thousands of hits, while the original author dates differ.
+                if date_field == "committer-date":
+                    return search(kind, search_query, date_field="author-date")
+                raise IncompleteSearchError(f"GitHub {kind} search exceeds 1,000 results at one {date_field} timestamp")
             middle = (first + (last - first) / 2).replace(microsecond=0)
             before = middle.isoformat(timespec="seconds").replace("+00:00", "Z")
             after = (middle + timedelta(seconds=1)).isoformat(timespec="seconds").replace("+00:00", "Z")
-            return search(kind, query, start, before) + search(kind, query, after, end)
+            return (search(kind, query, start, before, date_field=date_field)
+                    + search(kind, query, after, end, date_field=date_field))
         results.extend(response["items"])
         if page * 100 >= response["total_count"]:
             break
@@ -158,13 +163,13 @@ def merged_prs(previous, config, previous_commits=(), commit_since=None):
             return None
         try:
             if kind == "commits" and commit_since:
-                query += f" committer-date:>={commit_since}"
+                return search(kind, query, start=commit_since)
             return search(kind, query)
         except (HTTPError, IncompleteSearchError) as error:
             if isinstance(error, HTTPError) and not rate_limited(error):
                 raise
-            search_available = False
-            reason = "returned incomplete results after retries" if isinstance(error, IncompleteSearchError) else "is rate limited"
+            search_available = isinstance(error, IncompleteSearchError)
+            reason = f"returned incomplete results ({error})" if search_available else "is rate limited"
             print(f"::warning::GitHub Search {reason}; search discovery is deferred. "
                   "Keeping verified history and continuing other updates.", flush=True)
             if summary := os.environ.get("GITHUB_STEP_SUMMARY"):

@@ -140,14 +140,13 @@ with patch.object(panel, "search", return_value=[]) as discover, \
     recent_prs, recent_commits = panel.merged_prs([archived], {"included_prs": []},
                                               commit_since="2026-10-22T00:00:00Z")
 assert recent_prs == [archived] and recent_commits == []
-queries = [(call.args[0], call.args[1]) for call in discover.call_args_list]
-assert len(queries) == 3
-assert "committer-date:" not in queries[0][1]
-assert all("committer-date:>=2026-10-22T00:00:00Z" in query for kind, query in queries if kind == "commits")
+queries = discover.call_args_list
+assert len(queries) == 3 and queries[0].args[0] == "issues" and not queries[0].kwargs
+assert all(call.kwargs == {"start": "2026-10-22T00:00:00Z"} for call in queries[1:])
 
 # A verified email learned from historical authored commits must still count
 # when the recent window contains only a co-authored commit using that email.
-with patch.object(panel, "search", side_effect=lambda kind, query: [
+with patch.object(panel, "search", side_effect=lambda kind, query, start=None: [
         commit("team/library", "verified", "fix\n\nCo-authored-by: Lucien <verified@example.com>")
         ] if "verified@example.com" in query else []) as discover, \
         patch.object(panel, "api", side_effect=fake_api):
@@ -192,12 +191,12 @@ assert limited_prs == [archived] and limited_commits == []
 with TemporaryDirectory() as directory:
     summary = panel.Path(directory) / "summary"
     with patch.object(panel, "search", side_effect=[
-            [pr("team/library", 7)], panel.IncompleteSearchError("search incomplete")]) as discover, \
+            [pr("team/library", 7)], panel.IncompleteSearchError("search incomplete"), []]) as discover, \
             patch.object(panel, "api", side_effect=fake_api), patch("builtins.print") as log, \
             patch.dict(panel.os.environ, {"GITHUB_STEP_SUMMARY": str(summary)}):
         kept_prs, kept_commits = panel.merged_prs([archived], {"included_prs": []})
     assert {p["html_url"] for p in kept_prs} == {archived["html_url"], "https://github.com/team/library/pull/7"}
-    assert kept_commits == [] and discover.call_count == 2
+    assert kept_commits == [] and discover.call_count == 3
     assert "does not claim complete search results" in summary.read_text()
     assert any("::warning::GitHub Search returned incomplete results" in str(call) for call in log.call_args_list)
 
@@ -247,7 +246,7 @@ with patch.object(panel, "search", side_effect=panel.IncompleteSearchError("part
         patch.object(panel, "api", side_effect=branch_api), patch("builtins.print"):
     kept_prs, kept_commits = panel.merged_prs(deepcopy(branch_prs), {"included_prs": []}, history)
 assert {p["number"] for p in kept_prs} == {1, 2}
-assert {c["sha"] for c in kept_commits} == {"archived"} and discover.call_count == 1
+assert {c["sha"] for c in kept_commits} == {"archived"} and discover.call_count == 3
 
 def copied_api(path, **params):
     if path.startswith("repos/copy/library"):
@@ -332,14 +331,22 @@ search_items = []
 for hour, count in [(0, 1000), (1, 1000), (2, 201)]:
     stamp = f"2026-10-16T0{hour}:00:00Z"
     search_items.extend({"id": f"{hour}-{i}", "created_at": stamp,
-                         "commit": {"committer": {"date": stamp}}} for i in range(count))
+                         "commit": {"committer": {"date": stamp}, "author": {"date": stamp}}} for i in range(count))
 
 
 def paged_search_api(path, **params):
-    assert params["sort"] == ("committer-date" if path.endswith("commits") else "created")
+    def timestamp(item, field):
+        if field == "created":
+            return item["created_at"]
+        assert field in ("committer-date", "author-date") and path.endswith("commits")
+        return item["commit"][field.split("-")[0]]["date"]
+
     items = search_items
-    if " " in params["q"]:
-        period = params["q"].split(" ", 1)[1].split(":", 1)[1]
+    qualifiers = set()
+    for qualifier in params["q"].split()[1:]:
+        field, period = qualifier.split(":", 1)
+        assert field not in qualifiers, "Each date field must have one unambiguous range"
+        qualifiers.add(field)
         if ".." in period:
             start, end = period.split("..")
         elif period.startswith(">="):
@@ -347,8 +354,9 @@ def paged_search_api(path, **params):
         else:
             assert period.startswith("<=")
             start, end = "", period[2:]
-        items = [item for item in items if start <= item["created_at"] <= end]
-    items = sorted(items, key=lambda item: item["created_at"], reverse=params["order"] == "desc")
+        assert start <= end
+        items = [item for item in items if start <= timestamp(item, field) <= end]
+    items = sorted(items, key=lambda item: timestamp(item, params["sort"]), reverse=params["order"] == "desc")
     offset = (params.get("page", 1) - 1) * params["per_page"]
     return {"total_count": len(items), "incomplete_results": False,
             "items": items[offset:offset + params["per_page"]]}
@@ -378,8 +386,19 @@ with patch.object(panel, "api", side_effect=paged_search_api):
     try:
         panel.search("commits", "anything")
         raise AssertionError("An unsplittable search must not silently truncate contributions")
-    except RuntimeError:
+    except panel.IncompleteSearchError:
         pass
+
+# Historical mirrors in #398 all had the same committer timestamp. The original
+# author dates divide that bucket, even when an incremental start is in effect.
+search_items[-1] = dict(search_items[-1], commit={"committer": search_items[-1]["commit"]["committer"],
+                                                  "author": {"date": "2026-10-15T23:10:00Z"}})
+out_of_window = dict(search_items[0], id="older", commit={"committer": {"date": "2026-10-14T10:00:00Z"},
+                                                          "author": {"date": "2026-10-15T23:10:00Z"}})
+search_items.append(out_of_window)
+with patch.object(panel, "api", side_effect=paged_search_api):
+    found = panel.search("commits", "anything", start="2026-10-15T23:59:59Z")
+assert len(found) == 1001 and {item["id"] for item in found} == {item["id"] for item in search_items[:-1]}
 
 readme = '''<a href="https://trendshift.io/repositories/14318?utm_source=repository-badge&amp;utm_medium=badge"><img src="https://trendshift.io/api/badge/repositories/14318"></a>
 [HelloGitHub](https://hellogithub.com/repository/abc) <img src="https://api.hellogithub.com/v1/widgets/recommend.svg?rid=abc&amp;theme=light">

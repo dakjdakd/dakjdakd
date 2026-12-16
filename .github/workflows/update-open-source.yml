@@ -34,7 +34,7 @@ jobs:
     timeout-minutes: 60
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy_retry.outputs.page_url || steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -50,8 +50,26 @@ jobs:
       - if: steps.collect.outputs.changed == 'true'
         run: |
           python -m pip install playwright==1.56.0
-          python -m playwright install --with-deps chromium
+          # The hosted image already has Chromium's system libraries.
+          python -m playwright install --only-shell chromium
           python scripts/update_open_source.py --render
+      - if: steps.collect.outputs.changed == 'true' || github.event_name != 'schedule'
+        uses: actions/configure-pages@v5
+      - if: steps.collect.outputs.changed == 'true' || github.event_name != 'schedule'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - id: deploy
+        if: steps.collect.outputs.changed == 'true' || github.event_name != 'schedule'
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+      - name: Wait before retrying Pages deployment
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 20
+      - id: deploy_retry
+        if: steps.deploy.outcome == 'failure'
+        uses: actions/deploy-pages@v5
+      # Only advance the saved snapshot once Pages has published it.
       - if: steps.collect.outputs.changed == 'true'
         run: |
           git add assets/open-source-terminal.gif docs
@@ -61,12 +79,3 @@ jobs:
           git commit -m "Update open source contributions panel"
           git pull --rebase origin main
           git push
-      - if: steps.collect.outputs.changed == 'true' || github.event_name != 'schedule'
-        uses: actions/configure-pages@v5
-      - if: steps.collect.outputs.changed == 'true' || github.event_name != 'schedule'
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: docs
-      - id: deploy
-        if: steps.collect.outputs.changed == 'true' || github.event_name != 'schedule'
-        uses: actions/deploy-pages@v4
