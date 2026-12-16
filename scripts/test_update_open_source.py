@@ -24,6 +24,18 @@ with patch.object(panel, "_last_search_request", None), \
     panel.api("users/dakjdakd")
     pause.assert_called_once_with(5)
 
+# Full scans wait on the affected page, respecting GitHub's response headers.
+limited_headers = "HTTP/2.0 403 Forbidden\nRetry-After: 75\nX-RateLimit-Remaining: 0\nX-RateLimit-Reset: 1090\n\n{}"
+limited = panel.subprocess.CompletedProcess([], 1, limited_headers, "gh: secondary rate limit (HTTP 403)")
+recovered = panel.subprocess.CompletedProcess([], 0, 'HTTP/2.0 200 OK\nContent-Type: application/json\n\n{"items":[]}', "")
+with patch.dict(panel.os.environ, {"FULL_HISTORY": "true"}), patch.object(panel, "_last_search_request", None), \
+        patch.object(panel.subprocess, "run", side_effect=[limited, recovered]) as calls, \
+        patch.object(panel.time, "time", return_value=1000), patch.object(panel.time, "sleep") as pause:
+    assert panel.api("search/commits", page=4) == {"items": []}
+    pause.assert_any_call(91)
+    assert calls.call_args_list[0] == calls.call_args_list[1]
+    assert "--include" in calls.call_args.args[0]
+
 for code in (500, 502, 503, 504):
     failure = panel.subprocess.CompletedProcess([], 1, "", f"gh: Server Error (HTTP {code})")
     with patch.object(panel.subprocess, "run", side_effect=[failure, success]) as run, \
@@ -399,6 +411,36 @@ search_items.append(out_of_window)
 with patch.object(panel, "api", side_effect=paged_search_api):
     found = panel.search("commits", "anything", start="2026-10-15T23:59:59Z")
 assert len(found) == 1001 and {item["id"] for item in found} == {item["id"] for item in search_items[:-1]}
+
+# Sparse historical events plus the dense mirror bucket from #403. The 1,000th
+# match identifies the boundary without repeated requests for midpoint ranges.
+search_items = []
+for hour, count in [(0, 50), (1, 205), (66, 1074), (67, 89), (150, 801)]:
+    when = panel.datetime(2026, 10, 1, tzinfo=panel.timezone.utc) + panel.timedelta(hours=hour)
+    for i in range(count):
+        author = when + panel.timedelta(seconds=i % 2)
+        search_items.append({"id": (hour, i), "commit": {
+            "committer": {"date": when.strftime("%Y-%m-%dT%H:%M:%SZ")},
+            "author": {"date": author.strftime("%Y-%m-%dT%H:%M:%SZ")}}})
+with patch.object(panel, "api", side_effect=paged_search_api) as requests:
+    found = panel.search("commits", "anything")
+assert len(found) == len({item["id"] for item in found}) == len(search_items)
+assert any(call.kwargs["page"] == 1000 and call.kwargs["per_page"] == 1 for call in requests.call_args_list)
+
+# A moving search index can lose its boundary row, reverse the two probe
+# timestamps, or return hits outside the requested range. Never loop or truncate.
+def boundary_response(hour):
+    stamp = f"2026-10-02T{hour:02}:00:00Z"
+    return {"total_count": 1001, "items": [{"created_at": stamp}]}
+
+for probes in [(boundary_response(3), boundary_response(2)), (boundary_response(0), boundary_response(2)),
+               (boundary_response(2), boundary_response(6)), (boundary_response(2), {"total_count": 0, "items": []})]:
+    with patch.object(panel, "api", side_effect=probes) as requests:
+        try:
+            panel.search("issues", "anything", "2026-10-02T01:00:00Z", "2026-10-02T05:00:00Z")
+            raise AssertionError("An invalid boundary must defer discovery")
+        except panel.IncompleteSearchError:
+            assert requests.call_count == 2
 
 readme = '''<a href="https://trendshift.io/repositories/14318?utm_source=repository-badge&amp;utm_medium=badge"><img src="https://trendshift.io/api/badge/repositories/14318"></a>
 [HelloGitHub](https://hellogithub.com/repository/abc) <img src="https://api.hellogithub.com/v1/widgets/recommend.svg?rid=abc&amp;theme=light">

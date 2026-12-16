@@ -11,6 +11,7 @@ import subprocess
 import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
+from email.parser import Parser
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from io import BytesIO
 from pathlib import Path
@@ -40,6 +41,9 @@ def api(path, **params):
     # gh is available locally and on GitHub's Ubuntu runners. Argument arrays
     # preserve search phrases without shell quoting or exposing the token.
     command = ["gh", "api", path, "-X", "GET", "-H", "Accept: application/vnd.github+json"]
+    full_search = path.startswith("search/") and os.environ.get("FULL_HISTORY", "").lower() == "true"
+    if full_search:
+        command.append("--include")
     for key, value in params.items():
         command.extend(["-f", f"{key}={value}"])
     for attempt in range(3):
@@ -58,64 +62,94 @@ def api(path, **params):
             print(f"GitHub API request timed out; retrying ({attempt + 1}/2)", flush=True)
             time.sleep(20)
             continue
+        body = result.stdout
+        headers = {}
+        if full_search and body.startswith("HTTP/"):
+            head, _, body = body.partition("\n\n")
+            headers = Parser().parsestr(head.partition("\n")[2])
         if result.returncode == 0:
-            return json.loads(result.stdout)
+            return json.loads(body)
         status = re.search(r"HTTP (\d+)", result.stderr)
         code = int(status[1]) if status else 0
-        # GitHub's secondary limit is request-shape based and retrying the same
-        # search immediately only extends the lockout. Let the collector keep
-        # the last verified snapshot and try again on the next schedule tick.
-        if code == 403 and "secondary rate limit" in result.stderr.lower():
-            raise HTTPError(path, code, result.stderr.strip(), {}, None)
+        error = HTTPError(path, code, result.stderr.strip(), headers, None)
+        if rate_limited(error):
+            # Resume this page after GitHub's cooldown during the daily scan.
+            # Incremental ticks and long lockouts can wait for a later run.
+            if not full_search or attempt == 2:
+                raise error
+            delay = max(60 * 2**attempt, int(headers.get("Retry-After", 0)))
+            if headers.get("X-RateLimit-Remaining") == "0":
+                delay = max(delay, int(headers.get("X-RateLimit-Reset", 0)) - int(time.time()) + 1)
+            if delay > 300:
+                raise error
+            print(f"Search rate limited; retrying this page in {delay}s ({attempt + 1}/2)", flush=True)
+            time.sleep(delay)
+            continue
         if code not in (403, 429, 500, 502, 503, 504) or attempt == 2:
-            raise HTTPError(path, code, result.stderr.strip(), {}, None)
+            raise error
         print(f"GitHub API returned HTTP {code}; retrying ({attempt + 1}/2)", flush=True)
         time.sleep(20)
 
 
 def search(kind, query, start=None, end=None, *, date_field=None):
-    date_field = date_field or ("committer-date" if kind == "commits" else "created")
-    search_query = query
-    if start or end:
-        period = f"{start}..{end}" if start and end else f">={start}" if start else f"<={end}"
-        search_query += f" {date_field}:{period}"
-    results = []
-    print(f"Searching {kind}: {search_query}", flush=True)
-    for page in range(1, 11):
+    def fetch(search_query, field, page=1, per_page=100):
         for attempt in range(3):
-            response = api(f"search/{kind}", q=search_query, per_page=100, page=page,
-                           sort=date_field, order="asc")
+            response = api(f"search/{kind}", q=search_query, per_page=per_page, page=page,
+                           sort=field, order="asc")
             if not response.get("incomplete_results"):
-                break
+                return response
             if attempt < 2:
                 time.sleep(5 * (attempt + 1))
-        if response.get("incomplete_results"):
-            raise IncompleteSearchError(f"GitHub {kind} search is incomplete; keeping the previous panel")
-        if response["total_count"] > 1000:
-            # GitHub caps each search at 1,000 results. Split into disjoint UTC
-            # intervals, including within a day, until each query can paginate.
-            latest = api(f"search/{kind}", q=search_query, per_page=1,
-                         sort=date_field, order="desc")
-            if latest.get("incomplete_results") or not response["items"] or not latest["items"]:
-                raise IncompleteSearchError(f"GitHub {kind} search is incomplete; keeping the previous panel")
-            dates = [item["commit"][date_field.split("-")[0]]["date"] if kind == "commits" else item["created_at"]
-                     for item in (response["items"][0], latest["items"][0])]
-            first, last = [datetime.fromisoformat(value.replace("Z", "+00:00")).astimezone(timezone.utc)
-                           for value in dates]
-            if last - first < timedelta(seconds=1):
-                # Imported repositories can share a committer timestamp across
-                # thousands of hits, while the original author dates differ.
-                if date_field == "committer-date":
-                    return search(kind, search_query, date_field="author-date")
-                raise IncompleteSearchError(f"GitHub {kind} search exceeds 1,000 results at one {date_field} timestamp")
-            middle = (first + (last - first) / 2).replace(microsecond=0)
-            before = middle.isoformat(timespec="seconds").replace("+00:00", "Z")
-            after = (middle + timedelta(seconds=1)).isoformat(timespec="seconds").replace("+00:00", "Z")
-            return (search(kind, query, start, before, date_field=date_field)
-                    + search(kind, query, after, end, date_field=date_field))
-        results.extend(response["items"])
-        if page * 100 >= response["total_count"]:
-            break
+        raise IncompleteSearchError(f"GitHub {kind} search is incomplete; keeping the previous panel")
+
+    results = []
+    pending = [(query, start, end, date_field or ("committer-date" if kind == "commits" else "created"))]
+    while pending:
+        query, start, end, field = pending.pop()
+        search_query = query
+        if start or end:
+            period = f"{start}..{end}" if start and end else f">={start}" if start else f"<={end}"
+            search_query += f" {field}:{period}"
+        print(f"Searching {kind}: {search_query}", flush=True)
+        response = fetch(search_query, field)
+        count = response["total_count"]
+        if count <= 1000:
+            for page in range(1, (count + 99) // 100 + 1):
+                if page > 1:
+                    response = fetch(search_query, field, page)
+                if len(response["items"]) < min(100, count - (page - 1) * 100):
+                    raise IncompleteSearchError(f"GitHub {kind} search changed during pagination")
+                results.extend(response["items"])
+            continue
+        if start and start == end:
+            if field == "committer-date":
+                pending.append((search_query, None, None, "author-date"))
+                continue
+            raise IncompleteSearchError(f"GitHub {kind} search exceeds 1,000 results at one {field} timestamp")
+
+        # The 1,000th result is the last accessible one. All earlier seconds
+        # fit in one query, even if years of results cluster around one date.
+        boundary = fetch(search_query, field, page=1000, per_page=1)
+        if not response["items"] or not boundary["items"]:
+            raise IncompleteSearchError(f"GitHub {kind} search changed during partitioning")
+        dates = [item["commit"][field.split("-")[0]]["date"] if kind == "commits" else item["created_at"]
+                 for item in (response["items"][0], boundary["items"][0])]
+        first, pivot = [datetime.fromisoformat(value.replace("Z", "+00:00")).astimezone(timezone.utc)
+                        .replace(microsecond=0) for value in dates]
+        first_stamp = first.strftime("%Y-%m-%dT%H:%M:%SZ")
+        stamp = pivot.strftime("%Y-%m-%dT%H:%M:%SZ")
+        if first > pivot or (start and first_stamp < start) or (end and stamp > end):
+            raise IncompleteSearchError(f"GitHub {kind} search changed during partitioning")
+        if first == pivot:
+            # Fetch every match at this second, including hits beyond the cap.
+            after = (pivot + timedelta(seconds=1)).strftime("%Y-%m-%dT%H:%M:%SZ")
+            if not end or after <= end:
+                pending.append((query, after, end, field))
+            pending.append((query, stamp, stamp, field))
+        else:
+            before = (pivot - timedelta(seconds=1)).strftime("%Y-%m-%dT%H:%M:%SZ")
+            pending.append((query, stamp, end, field))
+            pending.append((query, start, before, field))
     return results
 
 
@@ -148,8 +182,7 @@ def commit_identity(commit):
 
 
 def rate_limited(error):
-    return error.code in (403, 429) and (
-        error.code == 429 or "secondary rate limit" in str(error.reason).lower())
+    return error.code == 429 or (error.code == 403 and "rate limit" in str(error.reason).lower())
 
 
 def merged_prs(previous, config, previous_commits=(), commit_since=None):
