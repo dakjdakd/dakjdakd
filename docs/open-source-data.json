@@ -356,7 +356,15 @@
         "abf21815ea7f2099559f17651f3695e072215c5f",
         "d90e22eee03d8aee41f684d4c06a115ac8a8a53c",
         "fe82a06d550adc1b6767b0250759eb0ea5006c45"
-      ]
+      ],
+      "merge_commit_fingerprint": {
+        "message": "fix(core): base web terminal backpressure on pending input (#14313)\n\n* fix(core): base terminal backpressure on pending input\n\n* fix(core): diagnose unsupported terminal input queues\n\n* fix(core): preserve terminal diagnostics until logging is enabled\n\n* fix(core): bound terminal queue inspection and surface daemon warnings\n\n* test(core): cover escaped terminal identifiers in diagnostics\n\n* fix(core): bound terminal frames and preserve Bun queue headroom\n\n* fix(core): preserve recovery input under shared PTY pressure\n\n---------\n\nCo-authored-by: Shaojin Wen <shaojin.wensj@alibaba-inc.com>",
+        "author": {
+          "name": "Lucien",
+          "email": "164857476+dakjdakd@users.noreply.github.com",
+          "date": "2026-11-08T01:17:22Z"
+        }
+      }
     },
     {
       "repo": "morluto/rea",
@@ -838,7 +846,15 @@
         "74033d0bd2d5526f0f79f03cc28b821261967208",
         "776e600347585296a4a948d4aac02478d02ef755",
         "9b5a2281f27b40da0cc30cb36b1476fc30d1f157"
-      ]
+      ],
+      "merge_commit_fingerprint": {
+        "message": "fix(sdk): release reconnect transports created after disposal (#13864)\n\n* fix(sdk): release reconnect transports created after disposal\n\n* fix(sdk): preserve closure errors during reconnect cleanup\n\n* test(sdk): satisfy lint in reconnect disposal coverage\n\n* test(sdk): model reconnect subscription failures during iteration",
+        "author": {
+          "name": "Lucien",
+          "email": "164857476+dakjdakd@users.noreply.github.com",
+          "date": "2026-10-14T14:33:22Z"
+        }
+      }
     },
     {
       "repo": "QwenLM/qwen-code",
@@ -853,7 +869,15 @@
         "3319e819b924a162d68e230b591bf5137f06c3c0",
         "48a4011548413d0a94e85f40a394f781addb06b3",
         "c3e5078fc6c0da423682825be67016d945561e03"
-      ]
+      ],
+      "merge_commit_fingerprint": {
+        "message": "fix(sdk-python): resolve Windows command shims on the effective PATH (#13862)\n\n* fix(sdk-python): resolve Windows command shims on the effective PATH\n\n* style(sdk-python): format Windows shim regression assertion\n\n* fix(sdk-python): secure Windows command lookup and cleanup\n\n* style(sdk-python): align test import grouping with CI\n\n---------\n\nCo-authored-by: 易良 <1204183885@qq.com>",
+        "author": {
+          "name": "Lucien",
+          "email": "164857476+dakjdakd@users.noreply.github.com",
+          "date": "2026-10-14T14:03:28Z"
+        }
+      }
     },
     {
       "repo": "QwenLM/qwen-code",
@@ -864,7 +888,15 @@
       "commit_shas": [
         "79588198b080a8e026155142a49eecdb862d2500",
         "ec76c3d44ebff73bcee114470f6b575ce672d05e"
-      ]
+      ],
+      "merge_commit_fingerprint": {
+        "message": "fix(cli): preserve Unicode queries in at completion (#13866)",
+        "author": {
+          "name": "Lucien",
+          "email": "164857476+dakjdakd@users.noreply.github.com",
+          "date": "2026-10-14T14:02:55Z"
+        }
+      }
     },
     {
       "repo": "milvus-io/milvus",
@@ -2104,6 +2136,14 @@
       "committed_at": "2026-10-05T18:15:35.000+08:00"
     },
     {
+      "repo": "vijayraghavan66/Thozha",
+      "sha": "b752b5977329068992ea545329511e15a7fcf2ab",
+      "branch": "main",
+      "html_url": "https://github.com/vijayraghavan66/Thozha/commit/b752b5977329068992ea545329511e15a7fcf2ab",
+      "title": "fix(connectors): sanitize plain-text FTS queries (#1027)",
+      "committed_at": "2026-09-26T17:56:12.000-04:00"
+    },
+    {
       "repo": "TenMM2/jarvis-ai",
       "sha": "d2e67cc80d65588ca71c5d30305e25b4a6a8b129",
       "branch": "main",
@@ -2124,6 +2164,14 @@
       "sha": "940aac699b65beae284241948bfb8c0ff539aeb4",
       "branch": "main",
       "html_url": "https://github.com/ImSothe/Jarvis-Project-by-Sothe/commit/940aac699b65beae284241948bfb8c0ff539aeb4",
+      "title": "fix(connectors): sanitize plain-text FTS queries (#1027)",
+      "committed_at": "2026-09-26T17:56:12.000-04:00"
+    },
+    {
+      "repo": "Choi-jeonghoon/Jarvis_custom",
+      "sha": "c898984700745c6f629b6a58371decd4d1439b26",
+      "branch": "main",
+      "html_url": "https://github.com/Choi-jeonghoon/Jarvis_custom/commit/c898984700745c6f629b6a58371decd4d1439b26",
       "title": "fix(connectors): sanitize plain-text FTS queries (#1027)",
       "committed_at": "2026-09-26T17:56:12.000-04:00"
     }
@@ -2149,7 +2197,7 @@
     {
       "repo": "morluto/rea",
       "name": "Rea",
-      "stars": 501535,
+      "stars": 501558,
       "description": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.   Discord:                  https://discord.gg/reatools",
       "url": "https://github.com/morluto/rea",
       "badges": []
@@ -2182,7 +2230,7 @@
     {
       "repo": "bojieli/ai-agent-book",
       "name": "ai-agent-book",
-      "stars": 61609,
+      "stars": 61612,
       "description": "《深入理解 AI Agent：设计原理与工程实践》（李博杰 著）开源主仓库：全书正文、编译版 PDF 与按章配套代码",
       "url": "https://github.com/bojieli/ai-agent-book",
       "badges": []
@@ -2249,7 +2297,7 @@
     {
       "repo": "aaif-goose/goose",
       "name": "Goose",
-      "stars": 57748,
+      "stars": 57749,
       "description": "an open source, extensible AI agent that goes beyond code suggestions - install, execute, edit, and test with any LLM",
       "url": "https://github.com/aaif-goose/goose",
       "badges": [
@@ -2266,7 +2314,7 @@
     {
       "repo": "langfuse/langfuse",
       "name": "langfuse",
-      "stars": 38704,
+      "stars": 38705,
       "description": "🪢 Open source AI engineering platform: AI Gateway, agent observability, evals, and prompt/skill management, built on OpenTelemetry. One open platform for every AI call and every agent. Self-host or use Langfuse Cloud.",
       "url": "https://github.com/langfuse/langfuse",
       "badges": []
@@ -2299,7 +2347,7 @@
     {
       "repo": "Tencent/WeKnora",
       "name": "WeKnora",
-      "stars": 39567,
+      "stars": 39569,
       "description": "Open-source LLM knowledge platform: turn raw documents into a queryable RAG, an autonomous reasoning agent, and a self-maintaining Wiki.",
       "url": "https://github.com/Tencent/WeKnora",
       "badges": [
@@ -2316,7 +2364,7 @@
     {
       "repo": "n8n-io/n8n",
       "name": "n8n",
-      "stars": 214340,
+      "stars": 214344,
       "description": "Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.",
       "url": "https://github.com/n8n-io/n8n",
       "badges": []
@@ -2341,7 +2389,7 @@
     {
       "repo": "cline/cline",
       "name": "cline",
-      "stars": 72207,
+      "stars": 72208,
       "description": "Autonomous coding agent as an SDK, IDE extension, or CLI assistant.",
       "url": "https://github.com/cline/cline",
       "badges": []
@@ -2383,7 +2431,7 @@
     {
       "repo": "Mintplex-Labs/anything-llm",
       "name": "AnythingLLM",
-      "stars": 69308,
+      "stars": 69309,
       "description": "Stop renting your intelligence. Own it with AnythingLLM. Everything you need for a powerful local-first agent experience ",
       "url": "https://github.com/Mintplex-Labs/anything-llm",
       "badges": []
@@ -2424,7 +2472,7 @@
     {
       "repo": "langgenius/dify",
       "name": "Dify",
-      "stars": 163158,
+      "stars": 163160,
       "description": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack.",
       "url": "https://github.com/langgenius/dify",
       "badges": []
@@ -2464,9 +2512,17 @@
     {
       "repo": "open-jarvis/OpenJarvis",
       "name": "OpenJarvis",
-      "stars": 22168,
+      "stars": 22176,
       "description": "Personal AI, On Personal Devices",
       "url": "https://github.com/open-jarvis/OpenJarvis",
+      "badges": []
+    },
+    {
+      "repo": "vijayraghavan66/Thozha",
+      "name": "Thozha",
+      "stars": 1,
+      "description": "An open, intelligent, and autonomous AI companion that thinks, acts, and gets things done across your devices. Built with ❤️ in India.Thozha — An open, intelligent, and autonomous AI companion that thinks, acts, and gets things done across your devices. Built with ❤️ in India.",
+      "url": "https://github.com/vijayraghavan66/Thozha",
       "badges": []
     },
     {
@@ -2494,9 +2550,17 @@
       "badges": []
     },
     {
+      "repo": "Choi-jeonghoon/Jarvis_custom",
+      "name": "Jarvis_custom",
+      "stars": 1,
+      "description": "AI 비서 생성",
+      "url": "https://github.com/Choi-jeonghoon/Jarvis_custom",
+      "badges": []
+    },
+    {
       "repo": "vectorize-io/hindsight",
       "name": "Hindsight",
-      "stars": 73957,
+      "stars": 73968,
       "description": "Hindsight: Agent Memory That Learns",
       "url": "https://github.com/hindsightai/hindsight",
       "badges": []
@@ -2504,7 +2568,7 @@
     {
       "repo": "hindsightai/hindsight",
       "name": "hindsight",
-      "stars": 73957,
+      "stars": 73968,
       "description": "Hindsight: Agent Memory That Learns",
       "url": "https://github.com/hindsightai/hindsight",
       "badges": []
@@ -2534,6 +2598,6 @@
       "badges": []
     }
   ],
-  "updated_at": "2026-12-17T00:28:05+08:00",
-  "signature": "210a9f782d41e3f1b601685efce5dd4dcaa08b2673d7df74caa427dc7dcee803"
+  "updated_at": "2026-12-17T01:00:42+08:00",
+  "signature": "90d5e912a92ed60ad7721d26b4a7368d1e6f0531878074403f126d41700f082d"
 }
