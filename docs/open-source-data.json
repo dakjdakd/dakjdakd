@@ -2149,7 +2149,7 @@
     {
       "repo": "morluto/rea",
       "name": "Rea",
-      "stars": 501513,
+      "stars": 501535,
       "description": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.   Discord:                  https://discord.gg/reatools",
       "url": "https://github.com/morluto/rea",
       "badges": []
@@ -2157,7 +2157,7 @@
     {
       "repo": "strands-agents/harness-sdk",
       "name": "Harness SDK",
-      "stars": 9498,
+      "stars": 9499,
       "description": "Build an agent harness and control it end-to-end. Open-source SDK for production AI agents in Python & TypeScript - any model, any cloud.",
       "url": "https://github.com/strands-agents/harness-sdk",
       "badges": []
@@ -2299,7 +2299,7 @@
     {
       "repo": "Tencent/WeKnora",
       "name": "WeKnora",
-      "stars": 39566,
+      "stars": 39567,
       "description": "Open-source LLM knowledge platform: turn raw documents into a queryable RAG, an autonomous reasoning agent, and a self-maintaining Wiki.",
       "url": "https://github.com/Tencent/WeKnora",
       "badges": [
@@ -2316,7 +2316,7 @@
     {
       "repo": "n8n-io/n8n",
       "name": "n8n",
-      "stars": 214339,
+      "stars": 214340,
       "description": "Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.",
       "url": "https://github.com/n8n-io/n8n",
       "badges": []
@@ -2341,7 +2341,7 @@
     {
       "repo": "cline/cline",
       "name": "cline",
-      "stars": 72206,
+      "stars": 72207,
       "description": "Autonomous coding agent as an SDK, IDE extension, or CLI assistant.",
       "url": "https://github.com/cline/cline",
       "badges": []
@@ -2448,7 +2448,7 @@
     {
       "repo": "langchain-ai/deepagents",
       "name": "Deep Agents",
-      "stars": 32039,
+      "stars": 32040,
       "description": "The batteries-included agent harness.",
       "url": "https://github.com/langchain-ai/deepagents",
       "badges": []
@@ -2464,7 +2464,7 @@
     {
       "repo": "open-jarvis/OpenJarvis",
       "name": "OpenJarvis",
-      "stars": 22164,
+      "stars": 22168,
       "description": "Personal AI, On Personal Devices",
       "url": "https://github.com/open-jarvis/OpenJarvis",
       "badges": []
@@ -2496,7 +2496,7 @@
     {
       "repo": "vectorize-io/hindsight",
       "name": "Hindsight",
-      "stars": 73952,
+      "stars": 73957,
       "description": "Hindsight: Agent Memory That Learns",
       "url": "https://github.com/hindsightai/hindsight",
       "badges": []
@@ -2504,7 +2504,7 @@
     {
       "repo": "hindsightai/hindsight",
       "name": "hindsight",
-      "stars": 73952,
+      "stars": 73957,
       "description": "Hindsight: Agent Memory That Learns",
       "url": "https://github.com/hindsightai/hindsight",
       "badges": []
@@ -2534,6 +2534,6 @@
       "badges": []
     }
   ],
-  "updated_at": "2026-12-17T00:15:51+08:00",
-  "signature": "bf88d9074726d0515b560a24b785376f26e265d4fbdc54dd4eb3265c93225d07"
+  "updated_at": "2026-12-17T00:28:05+08:00",
+  "signature": "210a9f782d41e3f1b601685efce5dd4dcaa08b2673d7df74caa427dc7dcee803"
 }
