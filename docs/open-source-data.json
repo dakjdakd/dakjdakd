@@ -2197,7 +2197,7 @@
     {
       "repo": "morluto/rea",
       "name": "Rea",
-      "stars": 502871,
+      "stars": 502887,
       "description": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.   Discord:                  https://discord.gg/reatools",
       "url": "https://github.com/morluto/rea",
       "badges": []
@@ -2297,7 +2297,7 @@
     {
       "repo": "aaif-goose/goose",
       "name": "Goose",
-      "stars": 57821,
+      "stars": 57822,
       "description": "an open source, extensible AI agent that goes beyond code suggestions - install, execute, edit, and test with any LLM",
       "url": "https://github.com/aaif-goose/goose",
       "badges": [
@@ -2389,7 +2389,7 @@
     {
       "repo": "cline/cline",
       "name": "cline",
-      "stars": 72243,
+      "stars": 72244,
       "description": "Autonomous coding agent as an SDK, IDE extension, or CLI assistant.",
       "url": "https://github.com/cline/cline",
       "badges": []
@@ -2431,7 +2431,7 @@
     {
       "repo": "Mintplex-Labs/anything-llm",
       "name": "AnythingLLM",
-      "stars": 69351,
+      "stars": 69352,
       "description": "Stop renting your intelligence. Own it with AnythingLLM. Everything you need for a powerful local-first agent experience ",
       "url": "https://github.com/Mintplex-Labs/anything-llm",
       "badges": []
@@ -2472,7 +2472,7 @@
     {
       "repo": "langgenius/dify",
       "name": "Dify",
-      "stars": 163245,
+      "stars": 163246,
       "description": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack.",
       "url": "https://github.com/langgenius/dify",
       "badges": []
@@ -2488,7 +2488,7 @@
     {
       "repo": "microsoft/agent-framework",
       "name": "Microsoft Agent Framework",
-      "stars": 401,
+      "stars": 402,
       "description": "A framework for building, orchestrating and deploying AI agents and multi-agent workflows with support for Python and .NET.",
       "url": "https://github.com/microsoft/agent-framework",
       "badges": []
@@ -2512,7 +2512,7 @@
     {
       "repo": "open-jarvis/OpenJarvis",
       "name": "OpenJarvis",
-      "stars": 22401,
+      "stars": 22402,
       "description": "Personal AI, On Personal Devices",
       "url": "https://github.com/open-jarvis/OpenJarvis",
       "badges": []
@@ -2560,7 +2560,7 @@
     {
       "repo": "vectorize-io/hindsight",
       "name": "Hindsight",
-      "stars": 74516,
+      "stars": 74522,
       "description": "Hindsight: Agent Memory That Learns",
       "url": "https://github.com/hindsightai/hindsight",
       "badges": []
@@ -2568,7 +2568,7 @@
     {
       "repo": "hindsightai/hindsight",
       "name": "hindsight",
-      "stars": 74516,
+      "stars": 74522,
       "description": "Hindsight: Agent Memory That Learns",
       "url": "https://github.com/hindsightai/hindsight",
       "badges": []
@@ -2584,7 +2584,7 @@
     {
       "repo": "deepset-ai/haystack",
       "name": "Haystack",
-      "stars": 27260,
+      "stars": 27261,
       "description": "Open-source AI orchestration framework for building context-engineered, production-ready LLM applications. Design modular pipelines and agent workflows with explicit control over retrieval, routing, memory, and generation. Built for scalable agents, RAG, multimodal applications, semantic search, and conversational systems.",
       "url": "https://github.com/deepset-ai/haystack",
       "badges": []
@@ -2598,6 +2598,6 @@
       "badges": []
     }
   ],
-  "updated_at": "2026-12-18T06:25:39+08:00",
-  "signature": "58461b2179c4ef4c39d67e67bdc5745d1b1327bdbf2c40acb6583a148ca2a36b"
+  "updated_at": "2026-12-18T07:14:25+08:00",
+  "signature": "4d0b827a5c2e21bf64655cb38c3644697af5009cce875624800bfae445292f86"
 }
