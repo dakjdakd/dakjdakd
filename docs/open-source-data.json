@@ -14,7 +14,15 @@
         "a2b1f60cad431c090c021958d61150fd4c1691bd",
         "a4b0f3464ecb949dbbd1cd1159b4700c2a060211",
         "eb99b0066791ff1f7be585e2a865ee81f6127057"
-      ]
+      ],
+      "merge_commit_fingerprint": {
+        "message": "fix(pruning): delete nothing when the listing reports a failure (#18258)\n\n## Description\n\nA prune compares the documents the source lists with the documents that\nare indexed. It deletes each indexed document that the listing does not\nname. When a connector fails to list part of the source but hides the\nfailure, the prune deletes documents that still exist. #16221 is an\nexample: one SharePoint prune deleted about 190k documents and recorded\nSUCCESS.\n\nThis PR makes a prune delete nothing when the listing reports a failure.\nIt also stops SharePoint and Airtable from dropping listing errors\nwithout a report.\n\n**Design principle**\n\nOn #16245, evan-onyx wrote: \"If a user legitimately deletes half or more\nof their data, Onyx needs to reflect that deletion. We're definitely\ninterested in the root cause here though.\"\n\nThis PR keeps that rule. It has no minimum-count check and no ratio\ncheck. A short listing or an empty listing still prunes, because the\nuser can really have deleted that data. The prune stops only when the\nconnector says that its listing is incomplete. The connector-specific\nfixes address the root cause: they turn a hidden listing error into a\nreported failure.\n\n**Shared guard (`connector_pruning_generator_task`)**\n\nWhen the listing names an `EntityFailure`, the generator deletes\nnothing. A connector yields an `EntityFailure` when it cannot list a\nsite, a channel or a space. Before this change, the prune kept only the\nentity id and deleted every document under that entity.\n`extract_ids_from_runnable_connector` now collects the failed entity ids\nin `SlimConnectorExtractionResult.failed_entity_ids`.\n\nThe guard raises `PruneListingIncompleteError` after enumeration and\nbefore any write. The prune then uses the existing failure path: the\nsync record becomes FAILED with the reason, the fence resets, and the\nfailure backoff applies. The worker logs `Pruning skipped, nothing\ndeleted: ... reason=...`.\n\n**SharePoint**\n\n`_fetch_slim_documents_from_sharepoint` caught every error from a site's\npage fetch, logged it and continued. The prune listing then left out all\npages of that site, and the prune deleted them. The function now takes\n`fail_on_error`. `retrieve_all_slim_docs` (the prune listing) sets it,\nso the error aborts the prune. Perm sync keeps the old behavior and\nskips the site.\n\n**Airtable (adopts #15719 by dakjdakd)**\n\nThe first commit is the community commit, cherry-picked with its author.\nAirtable now has a slim listing that calls\n`_load_all(fail_on_error=True)`. A failed base or table listing aborts\nthe prune instead of returning a partial id set. Indexing keeps its\nbest-effort behavior. I dropped the feature-map hunk of that commit\nbecause the file changed on main. The contract text in this PR covers\nit.\n\nFixes #16221\nFixes #15718\n\n## How Has This Been Tested?\n\n- New\n`backend/tests/external_dependency_unit/celery/test_prune_incomplete_listing.py`\nruns the real generator task against Postgres and Redis:\n- A listing with an `EntityFailure` queues no deletions, records FAILED\nwith the reason and clears the fence. This test fails without the guard.\n  - A short listing still queues the missing documents.\n  - An empty listing with no failure still queues all documents.\n- New SharePoint unit test: `retrieve_all_slim_docs` raises when a\nsite's page fetch fails. It fails without the fix.\n- Airtable tests from #15719 pass.\n- New tests plus `tests/unit/onyx/connectors/sharepoint`, `airtable`,\n`file` and `tests/unit/background/celery`: 410 passed.\n- Other prune external-dependency tests failed locally because of\nleftover rows in the shared database (duplicate keys, and\n`index_attempt` rows from the running stack that block teardown). They\nare not related to this change. CI runs them on a clean database.\n\n## Docs\n\n- [x] Customer-facing change: I updated `documentation/` for the page's\nreader and task, at the level of detail of the whole page.\n- [ ] No docs change needed: the existing docs stay correct (internal,\ntests, CI, multi-tenant cloud only, or the UI explains it).\n\n`documentation/admins/connectors/overview.mdx` (Prune Every) now says\nthat a prune deletes nothing when the Connector cannot read part of the\nsource. The feature-map pages `connectors.md` and `background-jobs.md`\ndescribe the guard.\n\n## Additional Options\n\n- [ ] [Optional] Please cherry-pick this PR to the latest release\nversion.\n- [x] [Optional] Override Linear Check\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai\n-->\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **Bug Fixes**\n* Pruning now stops without deleting documents when a connector reports\nthat part of its source could not be read. The failed run reports a\nreason; complete listings—including short or empty ones—can still prune\nunlisted documents.\n* **New Features**\n* Airtable, SharePoint, and local file listings now report incomplete\nresults to pruning, helping prevent documents from being deleted when\nsource content could not be enumerated.\n* **Documentation**\n* Connector guidance now explains how incomplete listings affect pruning\nand failed runs.\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->\n\n---------\n\nCo-authored-by: dakjdakd <1428823446@qq.com>",
+        "author": {
+          "name": "Justin Tahara",
+          "email": "105671973+justin-tahara@users.noreply.github.com",
+          "date": "2026-12-18T22:14:56Z"
+        }
+      }
     },
     {
       "repo": "infiniflow/ragflow",
@@ -2196,7 +2204,7 @@
     {
       "repo": "onyx-dot-app/onyx",
       "name": "onyx",
-      "stars": 33860,
+      "stars": 33858,
       "description": "Open Source AI Platform - AI Chat with advanced features that works with every LLM",
       "url": "https://github.com/onyx-dot-app/onyx",
       "badges": [
@@ -2213,7 +2221,7 @@
     {
       "repo": "infiniflow/ragflow",
       "name": "ragflow",
-      "stars": 95688,
+      "stars": 95693,
       "description": "RAGFlow is an agent-native database: a Retrieval-Augmented Generation (RAG) engine that grew into context infrastructure.",
       "url": "https://github.com/infiniflow/ragflow",
       "badges": [
@@ -2230,7 +2238,7 @@
     {
       "repo": "morluto/rea",
       "name": "Rea",
-      "stars": 504161,
+      "stars": 504429,
       "description": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.   Discord:                  https://discord.gg/reatools",
       "url": "https://github.com/morluto/rea",
       "badges": []
@@ -2238,7 +2246,7 @@
     {
       "repo": "strands-agents/harness-sdk",
       "name": "Harness SDK",
-      "stars": 9525,
+      "stars": 9530,
       "description": "Build an agent harness and control it end-to-end. Open-source SDK for production AI agents in Python & TypeScript - any model, any cloud.",
       "url": "https://github.com/strands-agents/harness-sdk",
       "badges": []
@@ -2246,7 +2254,7 @@
     {
       "repo": "TanStack/ai",
       "name": "TanStack AI",
-      "stars": 3437,
+      "stars": 3438,
       "description": "🤖 Type-safe, provider-agnostic TypeScript AI SDK for streaming chat, tool calling, agents, and multimodal apps across OpenAI, Anthropic, Gemini, React, Vue, Svelte, and Solid.",
       "url": "https://github.com/TanStack/ai",
       "badges": [
@@ -2263,7 +2271,7 @@
     {
       "repo": "bojieli/ai-agent-book",
       "name": "ai-agent-book",
-      "stars": 61761,
+      "stars": 61771,
       "description": "《深入理解 AI Agent：设计原理与工程实践》（李博杰 著）开源主仓库：全书正文、编译版 PDF 与按章配套代码",
       "url": "https://github.com/bojieli/ai-agent-book",
       "badges": []
@@ -2271,7 +2279,7 @@
     {
       "repo": "HKUDS/LightRAG",
       "name": "LightRAG",
-      "stars": 41224,
+      "stars": 41228,
       "description": "[EMNLP2025] LightRAG: Simple and Fast Retrieval-Augmented Generation",
       "url": "https://github.com/HKUDS/LightRAG",
       "badges": [
@@ -2296,7 +2304,7 @@
     {
       "repo": "QwenLM/qwen-code",
       "name": "qwen-code",
-      "stars": 31469,
+      "stars": 31474,
       "description": "Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model (OpenAI/Anthropic/Gemini/Qwen) & SDK.",
       "url": "https://github.com/QwenLM/qwen-code",
       "badges": [
@@ -2313,7 +2321,7 @@
     {
       "repo": "aaif-goose/goose",
       "name": "Goose",
-      "stars": 57869,
+      "stars": 57879,
       "description": "an open source, extensible AI agent that goes beyond code suggestions - install, execute, edit, and test with any LLM",
       "url": "https://github.com/aaif-goose/goose",
       "badges": [
@@ -2330,7 +2338,7 @@
     {
       "repo": "langfuse/langfuse",
       "name": "langfuse",
-      "stars": 38811,
+      "stars": 38821,
       "description": "🪢 Open source AI engineering platform: AI Gateway, agent observability, evals, and prompt/skill management, built on OpenTelemetry. One open platform for every AI call and every agent. Self-host or use Langfuse Cloud.",
       "url": "https://github.com/langfuse/langfuse",
       "badges": []
@@ -2338,7 +2346,7 @@
     {
       "repo": "bytedance/deer-flow",
       "name": "deer-flow",
-      "stars": 86610,
+      "stars": 86614,
       "description": "An open-source long-horizon SuperAgent harness that researches, codes, and creates. With the help of sandboxes, memories, tools, skill, subagents and message gateway, it handles different levels of tasks that could take minutes to hours.",
       "url": "https://github.com/bytedance/deer-flow",
       "badges": [
@@ -2363,7 +2371,7 @@
     {
       "repo": "Tencent/WeKnora",
       "name": "WeKnora",
-      "stars": 39689,
+      "stars": 39701,
       "description": "Open-source LLM knowledge platform: turn raw documents into a queryable RAG, an autonomous reasoning agent, and a self-maintaining Wiki.",
       "url": "https://github.com/Tencent/WeKnora",
       "badges": [
@@ -2380,7 +2388,7 @@
     {
       "repo": "n8n-io/n8n",
       "name": "n8n",
-      "stars": 214621,
+      "stars": 214645,
       "description": "Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.",
       "url": "https://github.com/n8n-io/n8n",
       "badges": []
@@ -2388,7 +2396,7 @@
     {
       "repo": "volcengine/OpenViking",
       "name": "OpenViking",
-      "stars": 43846,
+      "stars": 43854,
       "description": "Self-evolving Context Database for AI Agents. Unify Agent Memory, Knowledge RAG and Skills.",
       "url": "https://github.com/volcengine/OpenViking",
       "badges": [
@@ -2405,7 +2413,7 @@
     {
       "repo": "cline/cline",
       "name": "cline",
-      "stars": 72231,
+      "stars": 72241,
       "description": "Autonomous coding agent as an SDK, IDE extension, or CLI assistant.",
       "url": "https://github.com/cline/cline",
       "badges": []
@@ -2413,7 +2421,7 @@
     {
       "repo": "dream-num/univer",
       "name": "Univer",
-      "stars": 32683,
+      "stars": 32684,
       "description": "Build your own AI office with Univer Office SDK. Bring editing, calculation, collaboration, and file processing into your product for people and AI agents. Built on an extensible open-source core.",
       "url": "https://github.com/dream-num/univer",
       "badges": [
@@ -2447,7 +2455,7 @@
     {
       "repo": "Mintplex-Labs/anything-llm",
       "name": "AnythingLLM",
-      "stars": 69397,
+      "stars": 69404,
       "description": "Stop renting your intelligence. Own it with AnythingLLM. Everything you need for a powerful local-first agent experience ",
       "url": "https://github.com/Mintplex-Labs/anything-llm",
       "badges": []
@@ -2455,7 +2463,7 @@
     {
       "repo": "CherryHQ/cherry-studio",
       "name": "Cherry Studio",
-      "stars": 54552,
+      "stars": 54559,
       "description": "Your AI workspace for models, agents, and productivity.",
       "url": "https://github.com/CherryHQ/cherry-studio",
       "badges": [
@@ -2488,7 +2496,7 @@
     {
       "repo": "langgenius/dify",
       "name": "Dify",
-      "stars": 163318,
+      "stars": 163335,
       "description": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack.",
       "url": "https://github.com/langgenius/dify",
       "badges": []
@@ -2496,7 +2504,7 @@
     {
       "repo": "aoci-spec/aoci-code",
       "name": "aoci-code",
-      "stars": 3341,
+      "stars": 3342,
       "description": "A persistent, Git-versioned map of your whole codebase and database schema that coding agents read before they touch anything. Local-first MCP server + CLI in Go: a governed repository index of code knowledge that gives Claude Code, Codex, Cursor, and opencode long-term context, memory, and code intelligence.",
       "url": "https://github.com/aoci-spec/aoci-code",
       "badges": []
@@ -2504,7 +2512,7 @@
     {
       "repo": "microsoft/agent-framework",
       "name": "Microsoft Agent Framework",
-      "stars": 423,
+      "stars": 425,
       "description": "A framework for building, orchestrating and deploying AI agents and multi-agent workflows with support for Python and .NET.",
       "url": "https://github.com/microsoft/agent-framework",
       "badges": []
@@ -2512,7 +2520,7 @@
     {
       "repo": "langchain-ai/deepagents",
       "name": "Deep Agents",
-      "stars": 32097,
+      "stars": 32098,
       "description": "The batteries-included agent harness.",
       "url": "https://github.com/langchain-ai/deepagents",
       "badges": []
@@ -2520,7 +2528,7 @@
     {
       "repo": "i-am-bee/beeai-framework",
       "name": "BeeAI Framework",
-      "stars": 3467,
+      "stars": 3468,
       "description": "Build production-ready AI agents in both Python and Typescript.",
       "url": "https://github.com/i-am-bee/beeai-framework",
       "badges": []
@@ -2528,7 +2536,7 @@
     {
       "repo": "open-jarvis/OpenJarvis",
       "name": "OpenJarvis",
-      "stars": 22681,
+      "stars": 22723,
       "description": "Personal AI, On Personal Devices",
       "url": "https://github.com/open-jarvis/OpenJarvis",
       "badges": []
@@ -2576,7 +2584,7 @@
     {
       "repo": "vectorize-io/hindsight",
       "name": "Hindsight",
-      "stars": 74882,
+      "stars": 74967,
       "description": "Hindsight: Agent Memory That Learns",
       "url": "https://github.com/hindsightai/hindsight",
       "badges": []
@@ -2584,7 +2592,7 @@
     {
       "repo": "hindsightai/hindsight",
       "name": "hindsight",
-      "stars": 74882,
+      "stars": 74967,
       "description": "Hindsight: Agent Memory That Learns",
       "url": "https://github.com/hindsightai/hindsight",
       "badges": []
@@ -2592,7 +2600,7 @@
     {
       "repo": "NandhaKishorM/laya",
       "name": "Laya",
-      "stars": 36422,
+      "stars": 36429,
       "description": "Non-autoregressive System 1 decision engine. Typed choice, score and yes/no decisions over any text in a single forward pass, in 100+ languages, with a router that picks the right checkpoint per request.",
       "url": "https://github.com/NandhaKishorM/laya",
       "badges": []
@@ -2600,7 +2608,7 @@
     {
       "repo": "deepset-ai/haystack",
       "name": "Haystack",
-      "stars": 27269,
+      "stars": 27271,
       "description": "Open-source AI orchestration framework for building context-engineered, production-ready LLM applications. Design modular pipelines and agent workflows with explicit control over retrieval, routing, memory, and generation. Built for scalable agents, RAG, multimodal applications, semantic search, and conversational systems.",
       "url": "https://github.com/deepset-ai/haystack",
       "badges": []
@@ -2608,12 +2616,12 @@
     {
       "repo": "vercel/ai",
       "name": "AI SDK",
-      "stars": 28642,
+      "stars": 28644,
       "description": "The AI Toolkit for TypeScript. From the creators of Next.js, the AI SDK is a free open-source library for building AI-powered applications and agents ",
       "url": "https://github.com/vercel/ai",
       "badges": []
     }
   ],
-  "updated_at": "2026-12-19T14:42:47+08:00",
-  "signature": "bb1b75bfc538aeb3d135827fd6c0f26e8983b09ce6387e67c611cbe0154247cf"
+  "updated_at": "2026-12-19T20:48:18+08:00",
+  "signature": "6b584b20b1d749e22d3c177f650393dcd0d74d110cea0bf26d756badfb1c0df8"
 }
