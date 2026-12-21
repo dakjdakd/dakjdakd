@@ -2204,7 +2204,7 @@
     {
       "repo": "onyx-dot-app/onyx",
       "name": "onyx",
-      "stars": 33868,
+      "stars": 33871,
       "description": "Open Source AI Platform - AI Chat with advanced features that works with every LLM",
       "url": "https://github.com/onyx-dot-app/onyx",
       "badges": [
@@ -2221,7 +2221,7 @@
     {
       "repo": "infiniflow/ragflow",
       "name": "ragflow",
-      "stars": 95729,
+      "stars": 95730,
       "description": "RAGFlow is an agent-native database: a Retrieval-Augmented Generation (RAG) engine that grew into context infrastructure.",
       "url": "https://github.com/infiniflow/ragflow",
       "badges": [
@@ -2238,7 +2238,7 @@
     {
       "repo": "morluto/rea",
       "name": "Rea",
-      "stars": 505566,
+      "stars": 505656,
       "description": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.   Discord:                  https://discord.gg/reatools",
       "url": "https://github.com/morluto/rea",
       "badges": []
@@ -2246,7 +2246,7 @@
     {
       "repo": "strands-agents/harness-sdk",
       "name": "Harness SDK",
-      "stars": 9542,
+      "stars": 9547,
       "description": "Build an agent harness and control it end-to-end. Open-source SDK for production AI agents in Python & TypeScript - any model, any cloud.",
       "url": "https://github.com/strands-agents/harness-sdk",
       "badges": []
@@ -2254,7 +2254,7 @@
     {
       "repo": "TanStack/ai",
       "name": "TanStack AI",
-      "stars": 3439,
+      "stars": 3440,
       "description": "🤖 Type-safe, provider-agnostic TypeScript AI SDK for streaming chat, tool calling, agents, and multimodal apps across OpenAI, Anthropic, Gemini, React, Vue, Svelte, and Solid.",
       "url": "https://github.com/TanStack/ai",
       "badges": [
@@ -2271,7 +2271,7 @@
     {
       "repo": "bojieli/ai-agent-book",
       "name": "ai-agent-book",
-      "stars": 61829,
+      "stars": 61830,
       "description": "《深入理解 AI Agent：设计原理与工程实践》（李博杰 著）开源主仓库：全书正文、编译版 PDF 与按章配套代码",
       "url": "https://github.com/bojieli/ai-agent-book",
       "badges": []
@@ -2279,7 +2279,7 @@
     {
       "repo": "HKUDS/LightRAG",
       "name": "LightRAG",
-      "stars": 41243,
+      "stars": 41244,
       "description": "[EMNLP2025] LightRAG: Simple and Fast Retrieval-Augmented Generation",
       "url": "https://github.com/HKUDS/LightRAG",
       "badges": [
@@ -2304,7 +2304,7 @@
     {
       "repo": "QwenLM/qwen-code",
       "name": "qwen-code",
-      "stars": 31499,
+      "stars": 31500,
       "description": "Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model (OpenAI/Anthropic/Gemini/Qwen) & SDK.",
       "url": "https://github.com/QwenLM/qwen-code",
       "badges": [
@@ -2321,7 +2321,7 @@
     {
       "repo": "aaif-goose/goose",
       "name": "Goose",
-      "stars": 57935,
+      "stars": 57942,
       "description": "an open source, extensible AI agent that goes beyond code suggestions - install, execute, edit, and test with any LLM",
       "url": "https://github.com/aaif-goose/goose",
       "badges": [
@@ -2338,7 +2338,7 @@
     {
       "repo": "langfuse/langfuse",
       "name": "langfuse",
-      "stars": 38853,
+      "stars": 38858,
       "description": "🪢 Open source AI engineering platform: AI Gateway, agent observability, evals, and prompt/skill management, built on OpenTelemetry. One open platform for every AI call and every agent. Self-host or use Langfuse Cloud.",
       "url": "https://github.com/langfuse/langfuse",
       "badges": []
@@ -2363,7 +2363,7 @@
     {
       "repo": "web-infra-dev/midscene",
       "name": "midscene",
-      "stars": 16014,
+      "stars": 16015,
       "description": "Use the UI like a user. E2E testing in natural language.",
       "url": "https://github.com/web-infra-dev/midscene",
       "badges": []
@@ -2388,7 +2388,7 @@
     {
       "repo": "n8n-io/n8n",
       "name": "n8n",
-      "stars": 214785,
+      "stars": 214790,
       "description": "Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.",
       "url": "https://github.com/n8n-io/n8n",
       "badges": []
@@ -2396,7 +2396,7 @@
     {
       "repo": "volcengine/OpenViking",
       "name": "OpenViking",
-      "stars": 43889,
+      "stars": 43891,
       "description": "Self-evolving Context Database for AI Agents. Unify Agent Memory, Knowledge RAG and Skills.",
       "url": "https://github.com/volcengine/OpenViking",
       "badges": [
@@ -2413,7 +2413,7 @@
     {
       "repo": "cline/cline",
       "name": "cline",
-      "stars": 72260,
+      "stars": 72263,
       "description": "Autonomous coding agent as an SDK, IDE extension, or CLI assistant.",
       "url": "https://github.com/cline/cline",
       "badges": []
@@ -2438,7 +2438,7 @@
     {
       "repo": "milvus-io/milvus",
       "name": "milvus",
-      "stars": 46917,
+      "stars": 46918,
       "description": "Milvus is a high-performance, cloud-native vector database built for scalable vector ANN search",
       "url": "https://github.com/milvus-io/milvus",
       "badges": [
@@ -2455,7 +2455,7 @@
     {
       "repo": "Mintplex-Labs/anything-llm",
       "name": "AnythingLLM",
-      "stars": 69452,
+      "stars": 69453,
       "description": "Stop renting your intelligence. Own it with AnythingLLM. Everything you need for a powerful local-first agent experience ",
       "url": "https://github.com/Mintplex-Labs/anything-llm",
       "badges": []
@@ -2463,7 +2463,7 @@
     {
       "repo": "CherryHQ/cherry-studio",
       "name": "Cherry Studio",
-      "stars": 54641,
+      "stars": 54648,
       "description": "Your AI workspace for models, agents, and productivity.",
       "url": "https://github.com/CherryHQ/cherry-studio",
       "badges": [
@@ -2496,7 +2496,7 @@
     {
       "repo": "langgenius/dify",
       "name": "Dify",
-      "stars": 163405,
+      "stars": 163409,
       "description": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack.",
       "url": "https://github.com/langgenius/dify",
       "badges": []
@@ -2520,7 +2520,7 @@
     {
       "repo": "langchain-ai/deepagents",
       "name": "Deep Agents",
-      "stars": 32122,
+      "stars": 32123,
       "description": "The batteries-included agent harness.",
       "url": "https://github.com/langchain-ai/deepagents",
       "badges": []
@@ -2536,7 +2536,7 @@
     {
       "repo": "open-jarvis/OpenJarvis",
       "name": "OpenJarvis",
-      "stars": 23004,
+      "stars": 23025,
       "description": "Personal AI, On Personal Devices",
       "url": "https://github.com/open-jarvis/OpenJarvis",
       "badges": []
@@ -2584,7 +2584,7 @@
     {
       "repo": "vectorize-io/hindsight",
       "name": "Hindsight",
-      "stars": 75356,
+      "stars": 75374,
       "description": "Hindsight: Agent Memory That Learns",
       "url": "https://github.com/hindsightai/hindsight",
       "badges": []
@@ -2592,7 +2592,7 @@
     {
       "repo": "hindsightai/hindsight",
       "name": "hindsight",
-      "stars": 75356,
+      "stars": 75374,
       "description": "Hindsight: Agent Memory That Learns",
       "url": "https://github.com/hindsightai/hindsight",
       "badges": []
@@ -2616,12 +2616,12 @@
     {
       "repo": "vercel/ai",
       "name": "AI SDK",
-      "stars": 28662,
+      "stars": 28664,
       "description": "The AI Toolkit for TypeScript. From the creators of Next.js, the AI SDK is a free open-source library for building AI-powered applications and agents ",
       "url": "https://github.com/vercel/ai",
       "badges": []
     }
   ],
-  "updated_at": "2026-12-21T05:04:38+08:00",
-  "signature": "93bbfe5e90c3e1f43ddb6079249b01c20597e2fc2d349376a1f0277e1ea18af8"
+  "updated_at": "2026-12-21T08:21:53+08:00",
+  "signature": "51b9cc50d6fdfbbf00bb5764ba3c2d7f35e42b08c6e2598d0c669f5837c5e029"
 }
